@@ -143,6 +143,8 @@ details.panel{padding:clamp(14px,2.6vw,22px)}
 .mini .av{background:linear-gradient(150deg,#141c5a,#2a3aa8);color:#fff;width:46px;height:46px}.mini .grow{flex:1 1 auto;display:flex;flex-direction:column;line-height:1.35}
 .mini small{color:var(--mute);font-size:12px}.mini b{font:600 16px var(--fd)}.mini span{font-size:13px;color:var(--mute)}
 .pc-st2{font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 9px;white-space:nowrap;align-self:flex-start}.pc-st2.st-active{background:#1b8a5a;color:#fff}.pc-st2.st-paused{background:#ff8a5c;color:#2a1406}
+.glowlite{background:linear-gradient(135deg,#ffe2b0,#ffc9a8);border-color:transparent;color:#2a1406}
+.cvrow .c-att{flex-wrap:wrap}
 .keytip{margin:4px 0;padding:8px 12px;border-radius:10px;background:var(--soft);font-size:14px}
 .movebox{border:1.5px solid var(--dawn);background:color-mix(in srgb,var(--dawn) 12%,var(--card));border-radius:14px;padding:12px 14px;margin:12px 0}.movebox p{margin:4px 0 0;font-size:15px}
 .warnbtn{background:var(--bad)!important;color:#fff!important;box-shadow:none!important}
@@ -335,6 +337,10 @@ certsHint:['اكتب الشهادة والجهة والسنة، ثم أرفق ص
 attCert:['📎 إرفاق الشهادة','📎 Attach certificate'],attCv:['📎 إرفاق السيرة الذاتية','📎 Attach CV'],cvRow:['السيرة الذاتية (اختياري)','CV (optional)'],
 laterChk:['سأرفق الوثائق لاحقاً عند الطلب','I’ll attach documents later on request'],otherDocs:['وثائق مرفقة سابقاً','Previously attached documents'],
 miniT:['ملفك في جسر','Your Jisr profile'],viewMine:['عرض ملفي','View my profile'],
+headline2:['المسمى في المجال الآخر','Job title in the other field'],headline2Hint:['مثال: سائق نقل ثقيل','e.g. Heavy-truck driver'],
+cvReq:['السيرة الذاتية *','CV *'],cvAuto:['✨ أنشئها لي تلقائياً','✨ Create it for me'],cvAutoSet:['✨ ستُنشأ تلقائياً من بيانات ملفك عند الحفظ','✨ Will be created from your profile when you save'],
+cvNeed:['أرفق سيرتك الذاتية أو اختر «أنشئها لي تلقائياً»، أو اختر «سأرفق الوثائق لاحقاً عند الطلب»','Attach your CV or choose “Create it for me”, or tick “I’ll attach documents later”'],
+cvMaking:['جارٍ إنشاء سيرتك الذاتية…','Creating your CV…'],cvMade:['تم إنشاء سيرتك الذاتية وإرفاقها بملفك','Your CV was created and attached to your profile'],cvRemake:['✨ أعد إنشاءها من بياناتي','✨ Re-create from my data'],cvDl:['تنزيل','Download'],cvGen:['(أُنشئت تلقائياً)','(auto-generated)'],cvSaveFirst:['احفظ تعديلاتك أولاً، ثم أعد إنشاء السيرة','Save your changes first, then re-create the CV'],
 keyMsg:['مفتاح استرجاع ملفي في تطبيق جسر (لا تشاركه):','My Jisr recovery key (do not share):'],
 myT:['ملفك المهني','Your professional profile'],mySub:['كلما كان ملفك أكمل، زادت فرص ترشيحك. الحقول المعلَّمة بـ * مطلوبة.','The more complete your profile, the better your chances. Fields marked * are required.'],
 regd:['ملفك مسجّل','Your profile is registered'],notRegd:['لم تسجّل ملفك بعد','You haven’t registered yet'],pausedT:['المشاركة موقوفة مؤقتاً','Sharing is paused'],
@@ -426,7 +432,7 @@ let M=(()=>{try{return JSON.parse(localStorage.getItem(ST)||'null')}catch(e){ret
 if(!M||!M.uid)M={schema:1,uid:rnd(20,'abcdefghijklmnopqrstuvwxyz0123456789'),token:rnd(32,'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'),profile:null,docs:[],status:'active',verified:false};
 function store(){try{localStorage.setItem(ST,JSON.stringify(M));return true}catch(e){toast(t('srvFail'),1);return false}}
 store();
-let editMode=false,justDeleted=false,keyCopied=false,keyArm=false,pendingFiles=[],pendingField='',dirty=false,stats=null,ADM={pass:null,list:null,q:'',field:'',city:'',ver:false,docs:false,active:false},sheetCtx=null;
+let cvAuto=false,editMode=false,justDeleted=false,keyCopied=false,keyArm=false,pendingFiles=[],pendingField='',dirty=false,stats=null,ADM={pass:null,list:null,q:'',field:'',city:'',ver:false,docs:false,active:false},sheetCtx=null;
 
 /* ---------- الاتصال بالخادم ---------- */
 async function api(action,payload){
@@ -471,7 +477,7 @@ function miniCard(){const p=M.profile,paused=M.status==='paused';return `<div cl
 function pausedBar(){return M.profile&&M.status==='paused'?`<div class="wrap"><div class="pausedbar"><div class="grow"><b>⏸ ${t('pausedBarT')}</b><p>${t('pausedBarP')}</p></div><button class="btn glow sm" data-act="resume">${t('resume')}</button></div></div>`:''}
 function render(){chrome();const r=route();dirty=false;const v=$('#view');
  if(r==='home'){v.innerHTML=homeHTML();counters();fillFields()}
- else if(r==='profile'){pendingFiles=[];const reg=!!M.profile;v.innerHTML=`<div class="wrap"><p class="note" id="cfgNote" hidden></p>${!reg&&justDeleted?`<div class="deldone"><b>${t('delDoneT')}</b><p>${t('delDoneP')}</p></div>`:''}<div id="stat"></div>${reg?'':restoreCard()}<div id="formWrap" ${reg&&!editMode?'hidden':''}>${profileForm()}</div>${reg?keyCard():''}${shareCard(true)}</div>`;fillStatus();fillDocs()}
+ else if(r==='profile'){pendingFiles=[];cvAuto=false;const reg=!!M.profile;v.innerHTML=`<div class="wrap"><p class="note" id="cfgNote" hidden></p>${!reg&&justDeleted?`<div class="deldone"><b>${t('delDoneT')}</b><p>${t('delDoneP')}</p></div>`:''}<div id="stat"></div>${reg?'':restoreCard()}<div id="formWrap" ${reg&&!editMode?'hidden':''}>${profileForm()}</div>${reg?keyCard():''}${shareCard(true)}</div>`;fillStatus();fillDocs()}
  else if(r==='how')v.innerHTML=howHTML();
  else if(r==='about')v.innerHTML=aboutHTML();
  else{v.innerHTML=adminHTML();fillAdmin()}
@@ -514,6 +520,8 @@ function fillFields(){const g=$('#fields');if(!g)return;const f=(stats&&stats.sh
 /* ---------- ملفي ---------- */
 function fld(id,label,v,type='text',hint=''){return `<div class="fld"><label for="${id}">${t(label)}</label>${type==='area'?`<textarea id="${id}">${esc(v)}</textarea>`:`<input id="${id}" type="${type}" value="${esc(v)}" ${type==='number'?'min="0" max="60" inputmode="numeric"':''} ${type==='tel'?'dir="ltr" inputmode="tel"':''}>`}${hint?`<small>${t(hint)}</small>`:''}</div>`}
 function sel(id,label,opts,v,pre=''){return `<div class="fld"><label for="${id}">${t(label)}</label><select id="${id}">${opts.map(o=>`<option value="${o}" ${v===o?'selected':''}>${t(pre+o)}</option>`).join('')}</select></div>`}
+const isNativeApp=()=>!!(window.Capacitor&&typeof Capacitor.isNativePlatform==='function'&&Capacitor.isNativePlatform());
+function dlPdf(b64s){try{const bin=atob(b64s),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);const url=URL.createObjectURL(new Blob([u],{type:'application/pdf'}));const a=document.createElement('a');a.href=url;a.download='CV-'+((M.profile||{}).name||'jisr')+'.pdf';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(url);a.remove()},4000)}catch(e){}}
 const newId=()=>'c'+rnd(8,'abcdefghijklmnopqrstuvwxyz0123456789');
 const certRow=c=>{const cid=c.id||newId();return `<div class="rep cert" data-rep="cert" data-cid="${esc(cid)}"><div class="c3"><input data-k="n" placeholder="${t('certN')}" value="${esc(c.n)}"><input data-k="i" placeholder="${t('certI')}" value="${esc(c.i)}"><input class="y" data-k="y" placeholder="${t('year')}" inputmode="numeric" value="${esc(c.y)}"></div><div class="c-acts"><span class="c-att" data-att="${esc(cid)}"></span><button type="button" class="btn sm ghost danger" data-act="rmrow">${t('remove')}</button></div></div>`};
 const xpRow=c=>`<div class="rep" data-rep="xp"><div class="c3"><input data-k="t" placeholder="${t('expT')}" value="${esc(c.t)}"><input data-k="c" placeholder="${t('expC')}" value="${esc(c.c)}"><input class="y" data-k="y" placeholder="${t('expY')}" value="${esc(c.y)}"></div><div class="c-acts"><span></span><button type="button" class="btn sm ghost danger" data-act="rmrow">${t('remove')}</button></div></div>`;
@@ -523,7 +531,7 @@ function fillStatus(){const s=$('#stat');if(!s)return;const p=M.profile;
  const meta=[p.city&&[p.city,p.country].filter(Boolean).join('، '),p.degree&&p.degree!=='none'?t('dg_'+p.degree):'',p.exp!==''&&p.exp!=null?p.exp+' '+t('yrs'):''].filter(Boolean);
  const list=(arr,f)=>arr&&arr.length?`<div class="list">${arr.map(f).join('')}</div>`:'';
  s.innerHTML=`<section class="pcard ${paused?'is-paused':''}">
- <div class="pc-head"><div class="av">${initials(p.name)}</div><div class="pc-id"><h2>${esc(p.name)}</h2><p>${esc(p.headline)}</p>
+ <div class="pc-head"><div class="av">${initials(p.name)}</div><div class="pc-id"><h2>${esc(p.name)}</h2><p>${esc(p.headline)}${p.headline2?' · '+esc(p.headline2):''}</p>
  <div class="chips"><span class="chip">${t('f_'+(p.field||'other'))}</span>${p.field2?`<span class="chip">${t('f_'+p.field2)}</span>`:''}</div></div>
  <span class="pc-st ${paused?'st-paused':'st-active'}">${paused?'⏸ '+t('stPaused'):'● '+t('stActive')}</span></div>
  <div class="pc-body">${meta.length?`<p class="pc-meta">${meta.map(esc).join(' · ')}</p>`:''}
@@ -547,14 +555,14 @@ function profileForm(){const s=M.profile||{},later=s.docsMode==='later';
  const field2Sel=`<div class="fld"><label for="s_field2">${t('field2')}</label><select id="s_field2"><option value="">${t('noField2')}</option>${FIELDS.map(f=>`<option value="${f}" ${s.field2===f?'selected':''}>${t('f_'+f)}</option>`).join('')}</select></div>`;
  return `<section class="panel"><h2>${t('myT')}</h2><p class="sub">${t('mySub')}</p><form id="fs" autocomplete="on">
  ${fsec(1,'secPersonal',`${fld('s_name','name',s.name)}<div class="row2">${fld('s_country','country',s.country)}${fld('s_city','city',s.city)}</div>`,true)}
- ${fsec(2,'secJob',`<div class="row2">${fieldSel}${field2Sel}</div>${fld('s_head','headline',s.headline)}<div class="row2">${sel('s_deg','degree',DG,s.degree||'none','dg_')}${fld('s_major','major',s.major)}${fld('s_exp','exp',s.exp??'','number')}${sel('s_avail','avail',AV,s.avail||'now')}</div><label class="check"><input type="checkbox" id="s_rel" ${s.relocate?'checked':''}> ${t('relocate')}</label>`,!M.profile)}
+ ${fsec(2,'secJob',`<div class="row2">${fieldSel}${field2Sel}</div>${fld('s_head','headline',s.headline)}<div id="h2wrap" ${s.field2?'':'hidden'}>${fld('s_head2','headline2',s.headline2,'text','headline2Hint')}</div><div class="row2">${sel('s_deg','degree',DG,s.degree||'none','dg_')}${fld('s_major','major',s.major)}${fld('s_exp','exp',s.exp??'','number')}${sel('s_avail','avail',AV,s.avail||'now')}</div><label class="check"><input type="checkbox" id="s_rel" ${s.relocate?'checked':''}> ${t('relocate')}</label>`,!M.profile)}
  ${fsec(3,'secContact',`<div class="row2">${fld('s_phone','phone',s.phone,'tel','phoneHint')}${fld('s_email','email',s.email,'email')}</div>`,!M.profile)}
  ${fsec(4,'secSkills',`${fld('s_skills','skills',(s.skills||[]).join('، '),'text','skillsHint')}${fld('s_langs','langs',s.langs)}${fld('s_sum','summary',s.summary,'area','summaryHint')}`,false)}
  ${fsec(5,'secXp',`<div id="xps">${(s.xp&&s.xp.length?s.xp:[{}]).map(xpRow).join('')}</div><button type="button" class="btn sm" data-act="addxp">${t('add')}</button>`,false)}
  ${fsec(6,'secCerts',`<p class="meta" style="margin:0 0 10px">${t('certsHint')}</p>
   <label class="check laterchk"><input type="checkbox" id="s_later" ${later?'checked':''}> <span>${t('laterChk')}</span></label>
   <div id="certSec" class="${later?'later':''}">
-  <div class="rep cvrow"><b>${t('cvRow')}</b><div class="c-acts"><span class="c-att" data-att="cv"></span></div></div>
+  <div class="rep cvrow"><b>${t('cvReq')}</b><div class="c-acts"><span class="c-att" data-att="cv"></span></div></div>
   <div id="certs">${(s.certs&&s.certs.length?s.certs:[{}]).map(certRow).join('')}</div><button type="button" class="btn sm" data-act="addcert">${t('add')}</button>
   <div id="otherDocs"></div></div>`,false)}
  <div class="consent"><label class="check"><input type="checkbox" id="s_decl" ${s.declaration?'checked':''}> <span>${t('decl')}</span></label><label class="check"><input type="checkbox" id="s_consent" ${s.consent?'checked':''}> <span>${t('consent')}</span></label></div>
@@ -563,6 +571,9 @@ function fillDocs(){const sec=$('#certSec');if(!sec)return;const docs=M.docs||[]
  const cids=[...document.querySelectorAll('[data-rep=cert]')].map(r=>r.dataset.cid);
  for(const sp of document.querySelectorAll('[data-att]')){const ref=sp.dataset.att;
   const sv=docs.find(d=>d.ref===ref),pd=pendingFiles.find(x=>x.ref===ref);
+  if(ref==='cv'&&cvAuto&&!pd){sp.innerHTML=`<span class="att ok">${t('cvAutoSet')}</span><button type="button" class="btn sm ghost danger" data-act="cvautooff">✕</button>`;continue}
+  if(ref==='cv'&&!sv&&!pd){sp.innerHTML=`<label class="btn sm att-btn">${t('attCv')}<input type="file" class="attfile" data-ref="cv" accept="application/pdf,image/png,image/jpeg,image/webp"></label><button type="button" class="btn sm glowlite" data-act="cvauto">${t('cvAuto')}</button>`;continue}
+  if(ref==='cv'&&sv&&sv.gen){sp.innerHTML=`<span class="att ok">📎 ${t('cvRow').split(' (')[0]} ${t('cvGen')}</span><button type="button" class="btn sm" data-act="cvmake">${t('cvRemake')}</button><button type="button" class="btn sm ghost danger" data-act="rmdoc" data-id="${esc(sv.id)}">✕</button>`;continue}
   sp.innerHTML=sv?`<span class="att ok">📎 ${esc(sv.name)}</span><button type="button" class="btn sm ghost danger" data-act="rmdoc" data-id="${esc(sv.id)}">✕</button>`
    :pd?`<span class="att">📎 ${esc(pd.file.name)} · ${t('pending')}</span><button type="button" class="btn sm ghost danger" data-act="rmpending" data-id="${esc(ref)}">✕</button>`
    :`<label class="btn sm att-btn">${t(ref==='cv'?'attCv':'attCert')}<input type="file" class="attfile" data-ref="${esc(ref)}" accept="application/pdf,image/png,image/jpeg,image/webp"></label>`}
@@ -587,7 +598,9 @@ async function saveProfile(){
  if(!name||!field||!headline||!phone){toast(t('need'),1);const el=$(!name?'#s_name':!field?'#s_field':!headline?'#s_head':'#s_phone');const d=el.closest('details');if(d)d.open=true;el.focus();return}
  if(!$('#s_decl').checked||!$('#s_consent').checked){toast(t('needBoth'),1);(!$('#s_decl').checked?$('#s_decl'):$('#s_consent')).focus();return}
  const dm=$('#s_later')&&$('#s_later').checked?'later':'now';const certs=reps('cert').slice(0,20);
- const f2=val('s_field2');const p={name,field,field2:f2&&f2!==field?f2:'',headline,degree:val('s_deg'),major:val('s_major'),country:val('s_country'),city:val('s_city'),phone,email:val('s_email'),exp:val('s_exp')===''?'':Math.max(0,Math.min(60,+val('s_exp')||0)),avail:val('s_avail'),relocate:$('#s_rel').checked,
+ const hasCv=(M.docs||[]).some(d=>d.ref==='cv')||pendingFiles.some(x=>x.ref==='cv')||cvAuto;
+ if(dm!=='later'&&!hasCv){toast(t('cvNeed'),1);const d=$('#certSec')&&$('#certSec').closest('details');if(d){d.open=true;$('.cvrow').scrollIntoView({behavior:'smooth',block:'center'})}return}
+ const f2=val('s_field2');const p={name,field,field2:f2&&f2!==field?f2:'',headline2:f2&&f2!==field?val('s_head2'):'',headline,degree:val('s_deg'),major:val('s_major'),country:val('s_country'),city:val('s_city'),phone,email:val('s_email'),exp:val('s_exp')===''?'':Math.max(0,Math.min(60,+val('s_exp')||0)),avail:val('s_avail'),relocate:$('#s_rel').checked,
   summary:val('s_sum').slice(0,2000),skills:val('s_skills').split(/[,،]/).map(x=>x.trim()).filter(Boolean).slice(0,30),langs:val('s_langs'),certs,xp:reps('xp').slice(0,20),docsMode:dm,declaration:true,consent:true};
  busy(true);
  try{const j=await api('save',{uid:M.uid,token:M.token,profile:p});
@@ -598,6 +611,7 @@ async function saveProfile(){
   for(const x of list){busy(true,t('uploadingN')+' '+(done+1)+'/'+list.length);
    try{const c=certs.find(c=>c.id===x.ref);const label=(c&&c.n?c.n+' — ':'')+x.file.name;const data=await b64(x.file);const j=await api('upload',{uid:M.uid,token:M.token,name:label.slice(0,100),type:x.type,ref:x.ref,mime:x.file.type,data});M.docs=j.docs;store();pendingFiles=pendingFiles.filter(y=>y!==x);done++}
    catch(e){busy(false);fillDocs();toast(errMsg(e)+' — '+x.file.name,1);return}}}
+ if(cvAuto&&dm!=='later'){busy(true,t('cvMaking'));try{const j=await api('makecv',{uid:M.uid,token:M.token});M.docs=j.docs;store();cvAuto=false}catch(e){busy(false);toast(errMsg(e),1);return}}
  const ids=certs.map(c=>c.id);for(const d of (M.docs||[]).slice()){if(d.ref&&d.ref!=='cv'&&/^c/.test(d.ref)&&!ids.includes(d.ref)){try{const j=await api('removeDoc',{uid:M.uid,token:M.token,fileId:d.id});M.docs=j.docs;store()}catch(e){}}}
  busy(false);pendingFiles=[];pendingField='';dirty=false;editMode=false;justDeleted=false;toast(t('saved'));render();scrollTo(0,0);pill(isNew);if(isNew)keyDialog()}
 const b64=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]||'');r.onerror=()=>rej(new Error('read_failed'));r.readAsDataURL(f)});
@@ -644,7 +658,7 @@ function fillAList(){const l=$('#alist');if(!l)return;const ps=aFiltered();$('#a
  <div class="meta"><span>${esc(p.field)}</span><span>${esc([p.city,p.country].filter(Boolean).join('، '))}</span>${p.exp!==''&&p.exp!=null?`<span>${esc(p.exp)} ${t('yrs')}</span>`:''}</div>
  <div class="chips">${p.status==='موقوف'?`<span class="chip acc">${t('st_paused')}</span>`:''}${isVerRow(p)?`<span class="chip ok">✓ ${t('verified')}</span>`:''}${(p._docs||[]).length?`<span class="chip">${t('docs')}: ${p._docs.length}</span>`:`<span class="chip">${esc(p.docsMode)}</span>`}</div></button>`).join(''):`<div class="empty">${t('noResults')}</div>`}
 function aPerson(id){const s=(ADM.list||[]).find(x=>x.id===id);if(!s)return;sheetCtx='aperson:'+id;const wa=safeUrl(s.wa)||waLink(s.phone);
- $('#sheetBody').innerHTML=`<div class="who"><div class="av">${initials(s.name)}</div><div><h2 style="font-size:22px;padding-inline-end:40px">${esc(s.name)}</h2><div class="meta"><span>${esc(s.headline)}</span></div></div></div>
+ $('#sheetBody').innerHTML=`<div class="who"><div class="av">${initials(s.name)}</div><div><h2 style="font-size:22px;padding-inline-end:40px">${esc(s.name)}</h2><div class="meta"><span>${esc(s.headline)}${s.headline2?' · '+esc(s.headline2):''}</span></div></div></div>
  <div class="kv"><div>${t('field').replace(' *','')}<b>${esc(s.field)}${s.field2?' + '+esc(s.field2):''}</b></div><div>${t('city')}<b>${esc([s.city,s.country].filter(Boolean).join('، ')||'—')}</b></div><div>${t('degree')}<b>${esc(s.degree||'—')}${s.major?' — '+esc(s.major):''}</b></div><div>${t('exp')}<b>${s.exp===''||s.exp==null?'—':esc(s.exp)}</b></div><div>${t('avail')}<b>${esc(s.avail||'—')}</b></div>${s.langs?`<div>${t('langs')}<b>${esc(s.langs)}</b></div>`:''}<div>${t('consentAt')}<b>${fmtD(s.consentAt)}</b></div></div>
  <p class="chips">${s.status==='موقوف'?`<span class="chip acc">${t('st_paused')}</span>`:''}${isVerRow(s)?`<span class="chip ok">✓ ${t('verified')}</span>`:''}${s.relocate==='نعم'?`<span class="chip">${t('relocate')}</span>`:''}</p>
  ${s.summary?`<p class="prose">${esc(s.summary)}</p>`:''}${s.skills?`<h3 class="sec">${t('skills')}</h3><p class="prose">${esc(s.skills)}</p>`:''}
@@ -670,6 +684,7 @@ document.addEventListener('submit',async e=>{e.preventDefault();const id=e.targe
 document.addEventListener('input',e=>{const el=e.target;if(el.closest('#fs'))dirty=true;if(el.id==='aq'){ADM.q=el.value;fillAList()}});
 document.addEventListener('change',e=>{const el=e.target;
  if(el.classList.contains('attfile')){const f=el.files&&el.files[0];const r=el.dataset.ref;el.value='';addFile(f,r);return}
+ if(el.id==='s_field2'){const w=$('#h2wrap');if(w)w.hidden=!el.value||el.value===val('s_field')}
  if(el.id==='s_later'){$('#certSec').classList.toggle('later',el.checked);dirty=true}
  if(el.id==='s_field')el.classList.toggle('ph',!el.value);
  if(el.closest('#fs'))dirty=true;
@@ -684,6 +699,9 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  else if(a==='addcert'){$('#certs').insertAdjacentHTML('beforeend',certRow({}));dirty=true;fillDocs()}
  else if(a==='addxp'){$('#xps').insertAdjacentHTML('beforeend',xpRow({}));dirty=true}
  else if(a==='rmrow'){const r=b.closest('.rep');if(r.dataset.cid)pendingFiles=pendingFiles.filter(x=>x.ref!==r.dataset.cid);r.remove();dirty=true;fillDocs()}
+ else if(a==='cvauto'){cvAuto=true;dirty=true;fillDocs()}
+ else if(a==='cvautooff'){cvAuto=false;fillDocs()}
+ else if(a==='cvmake'){if(dirty){toast(t('cvSaveFirst'),1);return}b.disabled=true;b.textContent=t('cvMaking');try{const j=await api('makecv',{uid:M.uid,token:M.token,want:!isNativeApp()});M.docs=j.docs;store();toast(t('cvMade'));if(j.pdf)dlPdf(j.pdf);fillDocs();fillStatus()}catch(err){toast(errMsg(err),1);b.disabled=false}}
  else if(a==='rmpending'){pendingFiles=pendingFiles.filter(x=>x.ref!==id);fillDocs()}
  else if(a==='rmdoc'){const d=(M.docs||[]).find(x=>x.id===id);if(!d)return;try{const j=await api('removeDoc',{uid:M.uid,token:M.token,fileId:d.id});M.docs=j.docs;store();fillDocs();fillStatus()}catch(err){toast(errMsg(err),1)}}
  else if(a==='askdel')delDialog();
