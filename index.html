@@ -125,6 +125,24 @@ select.ph{color:var(--mute)}select.ph option{color:var(--ink)}
 .pc-acts{display:flex;flex-wrap:wrap;gap:10px;padding:12px 20px 20px;border-top:1px solid var(--line)}.pc-acts .btn{flex:1 1 140px}
 .deldone{margin-top:20px;padding:16px 18px;border-radius:18px;border:1.5px solid var(--line);background:var(--soft)}.deldone p{margin:4px 0 0;color:var(--mute)}
 @media(max-width:600px){.pc-head{flex-wrap:wrap;padding-inline-end:20px;padding-top:44px}nav.tabs{gap:0;flex-wrap:nowrap;justify-content:space-between;overflow-x:auto}.tabs a{padding:6px 7px;font-size:14px;white-space:nowrap;flex:none}}
+.fsec{border:1px solid var(--line);border-radius:16px;margin:0 0 10px;background:var(--card)}
+.fsec>summary{display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer;font-weight:600;list-style:none;min-height:48px}.fsec>summary::-webkit-details-marker{display:none}
+.fsec>summary::after{content:'▾';margin-inline-start:auto;color:var(--mute);transition:transform .2s}.fsec[open]>summary::after{transform:rotate(180deg)}
+.fsec>summary b.n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--pri);font:700 13px var(--fd);flex:none}
+.fsec[open]>summary b.n{background:var(--pri);color:var(--pri-ink)}.fsec-b{padding:0 14px 14px}
+.c3{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1.15fr) 66px;gap:6px}.c3 input{min-height:40px;padding:6px 9px}
+.rep{display:block;padding:10px}.c-acts{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
+.c-acts{flex-wrap:nowrap}.c-att{display:flex;align-items:center;gap:6px;flex:1 1 0;min-width:0}.att{font-size:13px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.att.ok{color:var(--ok);font-weight:600}
+.att-btn input{display:none}.cvrow{margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.cvrow .c-acts{margin:0}
+#certSec.later .c-att,#certSec.later .cvrow{display:none}.laterchk{margin-bottom:6px;padding-top:0}
+details.fold>summary{display:flex;align-items:center;gap:8px;cursor:pointer;font:600 17px var(--fd);list-style:none;min-height:30px}details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::after{content:'▾';margin-inline-start:auto;color:var(--mute);transition:transform .2s}details.fold[open]>summary::after{transform:rotate(180deg)}
+details.fold>summary svg{vertical-align:middle}details.fold[open]>summary{margin-bottom:8px}
+details.panel{padding:clamp(14px,2.6vw,22px)}
+.mini{display:flex;gap:12px;align-items:center;margin-top:16px;padding:12px 14px;border-radius:18px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);text-decoration:none;color:var(--ink)}
+.mini .av{background:linear-gradient(150deg,#141c5a,#2a3aa8);color:#fff;width:46px;height:46px}.mini .grow{flex:1 1 auto;display:flex;flex-direction:column;line-height:1.35}
+.mini small{color:var(--mute);font-size:12px}.mini b{font:600 16px var(--fd)}.mini span{font-size:13px;color:var(--mute)}
+.pc-st2{font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 9px;white-space:nowrap;align-self:flex-start}.pc-st2.st-active{background:#1b8a5a;color:#fff}.pc-st2.st-paused{background:#ff8a5c;color:#2a1406}
 .keytip{margin:4px 0;padding:8px 12px;border-radius:10px;background:var(--soft);font-size:14px}
 .movebox{border:1.5px solid var(--dawn);background:color-mix(in srgb,var(--dawn) 12%,var(--card));border-radius:14px;padding:12px 14px;margin:12px 0}.movebox p{margin:4px 0 0;font-size:15px}
 .warnbtn{background:var(--bad)!important;color:#fff!important;box-shadow:none!important}
@@ -202,7 +220,7 @@ details p{margin:0;padding:0 16px 14px;color:var(--mute)}
 .toast.err{background:var(--bad);color:#fff}.toast[hidden]{display:none}
 footer{color:var(--mute);font-size:13px;padding:24px 0 34px;text-align:center}
 @media(prefers-reduced-motion:no-preference){.sunrise{animation:rise 2.4s cubic-bezier(.2,.7,.2,1) both}@keyframes rise{from{transform:translateY(26px);opacity:.4}}}
-@media(max-width:820px){.fields{grid-template-columns:repeat(3,minmax(0,1fr))}.pillars,.steps{grid-template-columns:1fr}.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters input[type=search]{grid-column:1/-1}}
+@media(max-width:820px){.fields{grid-template-columns:repeat(3,minmax(0,1fr))}.pillars,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters input[type=search]{grid-column:1/-1}}
 @media(max-width:600px){.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .wrap{grid-template-columns:1fr;padding-top:22px}.hero .art{order:-1;max-width:440px;margin:0 auto}.row2{grid-template-columns:1fr}
 .counters{gap:8px}.counters div{padding:12px 6px;font-size:12px}.status{grid-template-columns:1fr}.top{gap:6px}nav.tabs{width:100%;order:3}.tabs a{padding:6px 11px;min-height:40px}
 .sheet{align-items:flex-end;padding:0}.sheet .box{border-radius:22px 22px 0 0;max-height:92vh}.hero .acts .btn{flex:1 1 100%}}
@@ -270,7 +288,7 @@ const CONFIG={
  EMAIL:'jisr.jobs@gmail.com', /* بريد التواصل الظاهر للمستخدمين */
  WEB_URL:'https://jisrjobs.github.io/' /* نسخة الويب لأصحاب الآيفون والحاسوب */
 };
-const APP_VERSION='1.9';
+const APP_VERSION='2.0';
 const FEATURE_OPPS=false;
 const L={
 home:['الرئيسية','Home'],profile:['ملفي الشخصي','My profile'],how:['كيف نعمل','How it works'],about:['عن جسر','About'],admin:['الإدارة','Admin'],brand:['جسر','Jisr'],
@@ -300,7 +318,7 @@ keyWarn:['لا تشاركه مع أحد، فهو يفتح ملفك ويسمح ب
 keySaveT:['خطوة مهمة: احفظ مفتاح الاسترجاع','Important: save your recovery key'],keySaved:['حفظته','I’ve saved it'],keySend:['أرسله لنفسي','Send to myself'],
 restoreT:['سجّلت سابقاً على جوال آخر؟','Registered before on another phone?'],restoreP:['الصق مفتاح الاسترجاع لاستعادة ملفك.','Paste your recovery key to restore your profile.'],
 restoreBtn:['استرجاع ملفي','Restore my profile'],restoreOk:['تم استرجاع ملفك','Your profile was restored'],restoreBad:['المفتاح غير صحيح، تأكد من نسخه كاملاً','Invalid key — make sure you copied all of it'],
-restoreNone:['لم نجد ملفاً بهذا المفتاح، ربما حُذف','No profile found for this key; it may have been deleted'],shareAndroid:['📱 أندرويد:','📱 Android:'],shareIphone:['🍎 آيفون: افتح الرابط في Safari ثم اختر «إضافة إلى الشاشة الرئيسية»:','🍎 iPhone: open the link in Safari, then choose “Add to Home Screen”:'],
+restoreNone:['لم نجد ملفاً بهذا المفتاح، ربما حُذف','No profile found for this key; it may have been deleted'],shareAndroid:['📱 تطبيق أندرويد:','📱 Android app:'],shareIphone:['🌐 أو استخدمه مباشرة من المتصفح على أي جهاز (آيفون، أندرويد، كمبيوتر):','🌐 Or use it straight from the browser on any device (iPhone, Android, computer):'],
 iosT:['ثبّت «جسر» على شاشتك','Install Jisr on your Home Screen'],iosP:['اضغط زر المشاركة في Safari (المربع مع السهم للأعلى)، ثم اختر «إضافة إلى الشاشة الرئيسية». يعمل بعدها كتطبيق، ويحافظ على ملفك.','Tap Safari’s Share button (square with an up arrow), then “Add to Home Screen”. It then works like an app and keeps your profile.'],iosOk:['فهمت','Got it'],
 keyTip:['قبل تغيير جوالك أو حذف التطبيق، انسخ هذا المفتاح واحفظه.','Before changing phones or deleting the app, copy and save this key.'],
 keyCopiedMsg:['تم نسخ المفتاح — الصقه الآن في رسالة لنفسك على واتساب','Key copied — paste it now in a WhatsApp note to yourself'],
@@ -312,6 +330,11 @@ field2:['مجال آخر يمكنك العمل فيه (اختياري)','Another
 editMine:['تعديل ملفي','Edit my profile'],manageMine:['إدارة ملفي','Manage my profile'],more:['المزيد','More details'],less:['إخفاء التفاصيل','Hide details'],cancelEdit:['إلغاء التعديل','Cancel editing'],
 stActive:['نشط','Active'],stPaused:['موقوف مؤقتاً','Paused'],docsN:['وثائق مرفقة','documents attached'],
 delDoneT:['تم حذف ملفك','Your profile was deleted'],delDoneP:['حُذفت بياناتك ووثائقك. يمكنك التسجيل من جديد في أي وقت.','Your data and documents were removed. You can register again any time.'],
+secPersonal:['المعلومات الشخصية','Personal information'],secJob:['المعلومات الوظيفية','Job information'],secContact:['التواصل','Contact'],secSkills:['المهارات واللغات','Skills & languages'],secXp:['الخبرات السابقة','Work experience'],secCerts:['الشهادات والمؤهلات والوثائق','Certificates, qualifications & documents'],
+certsHint:['اكتب الشهادة والجهة والسنة، ثم أرفق صورتها إن وُجدت (PDF أو صورة حتى 8 ميغابايت). لا ترفع الهوية أو جواز السفر.','Enter the certificate, issuer and year, then attach a scan if you have one (PDF or image up to 8 MB). Do not upload ID or passport.'],
+attCert:['📎 إرفاق الشهادة','📎 Attach certificate'],attCv:['📎 إرفاق السيرة الذاتية','📎 Attach CV'],cvRow:['السيرة الذاتية (اختياري)','CV (optional)'],
+laterChk:['سأرفق الوثائق لاحقاً عند الطلب','I’ll attach documents later on request'],otherDocs:['وثائق مرفقة سابقاً','Previously attached documents'],
+miniT:['ملفك في جسر','Your Jisr profile'],viewMine:['عرض ملفي','View my profile'],
 keyMsg:['مفتاح استرجاع ملفي في تطبيق جسر (لا تشاركه):','My Jisr recovery key (do not share):'],
 myT:['ملفك المهني','Your professional profile'],mySub:['كلما كان ملفك أكمل، زادت فرص ترشيحك. الحقول المعلَّمة بـ * مطلوبة.','The more complete your profile, the better your chances. Fields marked * are required.'],
 regd:['ملفك مسجّل','Your profile is registered'],notRegd:['لم تسجّل ملفك بعد','You haven’t registered yet'],pausedT:['المشاركة موقوفة مؤقتاً','Sharing is paused'],
@@ -328,7 +351,7 @@ now:['فوراً','Immediately'],month:['خلال شهر','Within a month'],late
 summary:['نبذة عنك','About you'],summaryHint:['جملتان أو ثلاث عن خبرتك وما تبحث عنه.','Two or three sentences on your experience and goals.'],
 skills:['المهارات','Skills'],skillsHint:['افصل بينها بفاصلة','Separate with commas'],langs:['اللغات','Languages'],
 relocate:['مستعد للانتقال إلى مدينة أو دولة أخرى','Willing to relocate'],
-certs:['الشهادات والمؤهلات','Certificates & degrees'],certN:['اسم الشهادة','Certificate'],certI:['الجهة المانحة','Issuer'],year:['السنة','Year'],
+certs:['الشهادات والمؤهلات','Certificates & degrees'],certN:['الشهادة','Certificate'],certI:['الجهة','Issuer'],year:['السنة','Year'],
 exps:['الخبرات السابقة','Work experience'],expT:['المسمى','Role'],expC:['جهة العمل','Company'],expY:['المدة','Duration'],
 docs:['الوثائق','Documents'],docsLead:['إرفاق الشهادات والسيرة الذاتية يسرّع ترشيحك.','Attaching certificates and your CV speeds up your nomination.'],
 dmNow:['أرفق وثائقي الآن','Attach my documents now'],dmLater:['سأرفقها لاحقاً عند الطلب','I’ll attach them later on request'],
@@ -444,10 +467,11 @@ function chrome(){document.documentElement.lang=lang;document.documentElement.di
 function pill(flash){const el=$('#stPill');if(!el)return;const st=!M.profile?'none':M.status==='paused'?'paused':'active';
  el.hidden=false;el.className='stpill st-'+st+(flash?' flash':'');el.textContent=(st==='active'?'✓ ':st==='paused'?'⏸ ':'')+t(st==='active'?'pillActive':st==='paused'?'pillPaused':'pillNone');
  if(flash)setTimeout(()=>el.classList.remove('flash'),1600)}
+function miniCard(){const p=M.profile,paused=M.status==='paused';return `<div class="wrap"><a class="mini" href="#profile"><div class="av">${initials(p.name)}</div><div class="grow"><small>${t('miniT')}</small><b>${esc(p.name)}</b><span>${esc(p.headline)}</span></div><span class="pc-st2 ${paused?'st-paused':'st-active'}">${paused?'⏸ '+t('stPaused'):'● '+t('stActive')}</span></a></div>`}
 function pausedBar(){return M.profile&&M.status==='paused'?`<div class="wrap"><div class="pausedbar"><div class="grow"><b>⏸ ${t('pausedBarT')}</b><p>${t('pausedBarP')}</p></div><button class="btn glow sm" data-act="resume">${t('resume')}</button></div></div>`:''}
 function render(){chrome();const r=route();dirty=false;const v=$('#view');
  if(r==='home'){v.innerHTML=homeHTML();counters();fillFields()}
- else if(r==='profile'){pendingFiles=[];const reg=!!M.profile;v.innerHTML=`<div class="wrap"><p class="note" id="cfgNote" hidden></p>${!reg&&justDeleted?`<div class="deldone"><b>${t('delDoneT')}</b><p>${t('delDoneP')}</p></div>`:''}<div id="stat"></div>${reg?'':restoreCard()}<div id="formWrap" ${reg&&!editMode?'hidden':''}>${profileForm()}</div>${reg?keyCard():''}${shareCard()}</div>`;fillStatus();fillDocs()}
+ else if(r==='profile'){pendingFiles=[];const reg=!!M.profile;v.innerHTML=`<div class="wrap"><p class="note" id="cfgNote" hidden></p>${!reg&&justDeleted?`<div class="deldone"><b>${t('delDoneT')}</b><p>${t('delDoneP')}</p></div>`:''}<div id="stat"></div>${reg?'':restoreCard()}<div id="formWrap" ${reg&&!editMode?'hidden':''}>${profileForm()}</div>${reg?keyCard():''}${shareCard(true)}</div>`;fillStatus();fillDocs()}
  else if(r==='how')v.innerHTML=howHTML();
  else if(r==='about')v.innerHTML=aboutHTML();
  else{v.innerHTML=adminHTML();fillAdmin()}
@@ -469,12 +493,12 @@ function sunSVG(){return `<svg class="art" viewBox="0 0 520 400" role="img" aria
 <path d="M-10 330 Q140 150 330 250" fill="none" stroke="url(#arch)" stroke-width="10" stroke-linecap="round"/><path d="M-10 344 Q150 214 330 262" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="7" stroke-linecap="round"/>
 <g stroke="#fff" stroke-opacity=".75" stroke-width="2.5">${[40,80,120,160,200,240,280].map(x=>{const u=(x+10)/340,y1=(1-u)*(1-u)*330+2*(1-u)*u*150+u*u*250,y2=(1-u)*(1-u)*344+2*(1-u)*u*214+u*u*262;return `<line x1="${x}" y1="${y1.toFixed(1)}" x2="${x}" y2="${y2.toFixed(1)}"/>`}).join('')}</g>
 <g transform="translate(176 224)"><circle cx="7" cy="-26" r="6.5" fill="#141c5a"/><path d="M0 0 Q0-19 7-19 Q14-19 14 0Z" fill="#141c5a"/><path d="M2 0 l-3 10 M12 0 l4 10" stroke="#141c5a" stroke-width="3" stroke-linecap="round"/><rect x="12" y="-14" width="9" height="7" rx="1.5" fill="#ff8a5c"/></g></g></svg>`}
-function shareCard(){return `<section class="panel share"><div class="grow"><h2>${t('shareT')}</h2><p class="sub" style="margin:4px 0 0">${t('shareP')}</p></div><button class="btn pri" data-act="share">${ic.share}${t('shareBtn')}</button></section>`}
+function shareCard(fold){if(fold)return `<details class="panel fold"><summary><span>${ic.share} ${t('shareT')}</span></summary><p class="sub" style="margin:4px 0 12px">${t('shareP')}</p><button class="btn pri" data-act="share">${ic.share}${t('shareBtn')}</button></details>`;return `<section class="panel share"><div class="grow"><h2>${t('shareT')}</h2><p class="sub" style="margin:4px 0 0">${t('shareP')}</p></div><button class="btn pri" data-act="share">${ic.share}${t('shareBtn')}</button></section>`}
 function homeHTML(){const reg=!!M.profile;
  return `${pausedBar()}<section class="hero"><div class="wrap"><div><h1>${t('heroT')}</h1><p class="lead">${t('heroP')}</p>
  <div class="acts"><a class="btn glow" href="#profile">${reg?t('ctaEdit'):t('ctaReg')}</a><a class="btn lite" href="#how">${t('ctaHow')}</a></div>
  <div class="ticks"><span>${ic.check}${t('t1')}</span><span>${ic.check}${t('t2')}</span><span>${ic.check}${t('t3')}</span></div></div>${sunSVG()}</div></section>
- <section class="band wrap"><div class="sect-h"><h2>${t('pillT')}</h2><p>${t('pillP')}</p></div>
+ ${reg?miniCard():''}<section class="band wrap"><div class="sect-h"><h2>${t('pillT')}</h2><p>${t('pillP')}</p></div>
  <div class="pillars"><div class="pill"><div class="ic">${ic.gift}</div><h3>${t('p1T')}</h3><p>${t('p1P')}</p></div><div class="pill"><div class="ic">${ic.lock}</div><h3>${t('p2T')}</h3><p>${t('p2P')}</p></div><div class="pill"><div class="ic">${ic.reach}</div><h3>${t('p3T')}</h3><p>${t('p3P')}</p></div></div>
  <div class="counters" id="counters" hidden></div></section>
  <section class="band wrap" style="padding-top:0"><div class="sect-h"><h2>${t('fieldsT')}</h2><p>${t('fieldsP')}</p></div><div class="fields" id="fields"></div></section>
@@ -490,8 +514,9 @@ function fillFields(){const g=$('#fields');if(!g)return;const f=(stats&&stats.sh
 /* ---------- ملفي ---------- */
 function fld(id,label,v,type='text',hint=''){return `<div class="fld"><label for="${id}">${t(label)}</label>${type==='area'?`<textarea id="${id}">${esc(v)}</textarea>`:`<input id="${id}" type="${type}" value="${esc(v)}" ${type==='number'?'min="0" max="60" inputmode="numeric"':''} ${type==='tel'?'dir="ltr" inputmode="tel"':''}>`}${hint?`<small>${t(hint)}</small>`:''}</div>`}
 function sel(id,label,opts,v,pre=''){return `<div class="fld"><label for="${id}">${t(label)}</label><select id="${id}">${opts.map(o=>`<option value="${o}" ${v===o?'selected':''}>${t(pre+o)}</option>`).join('')}</select></div>`}
-const certRow=c=>`<div class="rep" data-rep="cert"><input data-k="n" placeholder="${t('certN')}" value="${esc(c.n)}"><input data-k="i" placeholder="${t('certI')}" value="${esc(c.i)}"><input class="y" data-k="y" placeholder="${t('year')}" inputmode="numeric" value="${esc(c.y)}"><button type="button" class="btn sm ghost danger" data-act="rmrow">${t('remove')}</button></div>`;
-const xpRow=c=>`<div class="rep" data-rep="xp"><input data-k="t" placeholder="${t('expT')}" value="${esc(c.t)}"><input data-k="c" placeholder="${t('expC')}" value="${esc(c.c)}"><input class="y" data-k="y" placeholder="${t('expY')}" value="${esc(c.y)}"><button type="button" class="btn sm ghost danger" data-act="rmrow">${t('remove')}</button></div>`;
+const newId=()=>'c'+rnd(8,'abcdefghijklmnopqrstuvwxyz0123456789');
+const certRow=c=>{const cid=c.id||newId();return `<div class="rep cert" data-rep="cert" data-cid="${esc(cid)}"><div class="c3"><input data-k="n" placeholder="${t('certN')}" value="${esc(c.n)}"><input data-k="i" placeholder="${t('certI')}" value="${esc(c.i)}"><input class="y" data-k="y" placeholder="${t('year')}" inputmode="numeric" value="${esc(c.y)}"></div><div class="c-acts"><span class="c-att" data-att="${esc(cid)}"></span><button type="button" class="btn sm ghost danger" data-act="rmrow">${t('remove')}</button></div></div>`};
+const xpRow=c=>`<div class="rep" data-rep="xp"><div class="c3"><input data-k="t" placeholder="${t('expT')}" value="${esc(c.t)}"><input data-k="c" placeholder="${t('expC')}" value="${esc(c.c)}"><input class="y" data-k="y" placeholder="${t('expY')}" value="${esc(c.y)}"></div><div class="c-acts"><span></span><button type="button" class="btn sm ghost danger" data-act="rmrow">${t('remove')}</button></div></div>`;
 function fillStatus(){const s=$('#stat');if(!s)return;const p=M.profile;
  if(!p){s.innerHTML=`<div class="status"><div><h2>${t('notRegd')}</h2><p>${t('heroP')}</p></div></div>`;return}
  const nd=(M.docs||[]).length,n=completeness(p,nd),paused=M.status==='paused';
@@ -516,26 +541,35 @@ function fillStatus(){const s=$('#stat');if(!s)return;const p=M.profile;
  <h3 class="sec">${t('contact')}</h3><p class="prose" dir="ltr" style="text-align:start">${esc(p.phone)}${p.email?'<br>'+esc(p.email):''}</p>
  <p class="meta">${t('updatedAt')}: ${fmtD(p.updated)}</p></details></div>
  <div class="pc-acts"><button class="btn pri" data-act="editme">✏️ ${editMode?t('cancelEdit'):t('editMine')}</button><button class="btn" data-act="askdel">⚙️ ${t('manageMine')}</button></div></section>`}
-function profileForm(){const s=M.profile||{},dm=s.docsMode||'now';
+function fsec(n,title,body,open){return `<details class="fsec" ${open?'open':''}><summary><b class="n">${n}</b><span>${t(title)}</span></summary><div class="fsec-b">${body}</div></details>`}
+function profileForm(){const s=M.profile||{},later=s.docsMode==='later';
+ const fieldSel=`<div class="fld"><label for="s_field">${t('field')}</label><select id="s_field" class="${(s.field||pendingField)?'':'ph'}"><option value="">${t('pickField')}</option>${FIELDS.map(f=>`<option value="${f}" ${(s.field||pendingField)===f?'selected':''}>${t('f_'+f)}</option>`).join('')}</select></div>`;
+ const field2Sel=`<div class="fld"><label for="s_field2">${t('field2')}</label><select id="s_field2"><option value="">${t('noField2')}</option>${FIELDS.map(f=>`<option value="${f}" ${s.field2===f?'selected':''}>${t('f_'+f)}</option>`).join('')}</select></div>`;
  return `<section class="panel"><h2>${t('myT')}</h2><p class="sub">${t('mySub')}</p><form id="fs" autocomplete="on">
- <div class="row2">${fld('s_name','name',s.name)}<div class="fld"><label for="s_field">${t('field')}</label><select id="s_field" class="${(s.field||pendingField)?'':'ph'}"><option value="">${t('pickField')}</option>${FIELDS.map(f=>`<option value="${f}" ${(s.field||pendingField)===f?'selected':''}>${t('f_'+f)}</option>`).join('')}</select></div>
- <div class="fld"><label for="s_field2">${t('field2')}</label><select id="s_field2"><option value="">${t('noField2')}</option>${FIELDS.map(f=>`<option value="${f}" ${s.field2===f?'selected':''}>${t('f_'+f)}</option>`).join('')}</select></div>
- ${fld('s_head','headline',s.headline)}${sel('s_deg','degree',DG,s.degree||'none','dg_')}${fld('s_major','major',s.major)}${fld('s_country','country',s.country)}${fld('s_city','city',s.city)}${fld('s_phone','phone',s.phone,'tel','phoneHint')}${fld('s_email','email',s.email,'email')}${fld('s_exp','exp',s.exp??'','number')}${sel('s_avail','avail',AV,s.avail||'now')}</div>
- ${fld('s_sum','summary',s.summary,'area','summaryHint')}${fld('s_skills','skills',(s.skills||[]).join('، '),'text','skillsHint')}${fld('s_langs','langs',s.langs)}
- <label class="check"><input type="checkbox" id="s_rel" ${s.relocate?'checked':''}> ${t('relocate')}</label>
- <h3 class="sec">${t('certs')}</h3><div id="certs">${(s.certs&&s.certs.length?s.certs:[{}]).map(certRow).join('')}</div><button type="button" class="btn sm" data-act="addcert">${t('add')}</button>
- <h3 class="sec">${t('exps')}</h3><div id="xps">${(s.xp&&s.xp.length?s.xp:[{}]).map(xpRow).join('')}</div><button type="button" class="btn sm" data-act="addxp">${t('add')}</button>
- <h3 class="sec">${t('docs')}</h3><p class="meta" style="margin:0 0 10px">${t('docsLead')}</p>
- <div class="radios" role="radiogroup"><label class="radio"><input type="radio" name="dm" value="now" ${dm==='now'?'checked':''}><span>${t('dmNow')}</span></label><label class="radio"><input type="radio" name="dm" value="later" ${dm==='later'?'checked':''}><span>${t('dmLater')}</span></label></div>
- <div id="dnow" ${dm==='later'?'hidden':''}><p class="meta" style="margin:10px 0">${t('docsSub')}</p>
- <div class="upl"><select id="dtype" aria-label="${t('docs')}">${DT.map(x=>`<option value="${x}">${t('d_'+x)}</option>`).join('')}</select><label class="btn sm">${t('chooseFile')}<input type="file" id="dfile" accept="application/pdf,image/png,image/jpeg,image/webp"></label></div>
- <div class="list" id="docs"></div></div>
+ ${fsec(1,'secPersonal',`${fld('s_name','name',s.name)}<div class="row2">${fld('s_country','country',s.country)}${fld('s_city','city',s.city)}</div>`,true)}
+ ${fsec(2,'secJob',`<div class="row2">${fieldSel}${field2Sel}</div>${fld('s_head','headline',s.headline)}<div class="row2">${sel('s_deg','degree',DG,s.degree||'none','dg_')}${fld('s_major','major',s.major)}${fld('s_exp','exp',s.exp??'','number')}${sel('s_avail','avail',AV,s.avail||'now')}</div><label class="check"><input type="checkbox" id="s_rel" ${s.relocate?'checked':''}> ${t('relocate')}</label>`,!M.profile)}
+ ${fsec(3,'secContact',`<div class="row2">${fld('s_phone','phone',s.phone,'tel','phoneHint')}${fld('s_email','email',s.email,'email')}</div>`,!M.profile)}
+ ${fsec(4,'secSkills',`${fld('s_skills','skills',(s.skills||[]).join('، '),'text','skillsHint')}${fld('s_langs','langs',s.langs)}${fld('s_sum','summary',s.summary,'area','summaryHint')}`,false)}
+ ${fsec(5,'secXp',`<div id="xps">${(s.xp&&s.xp.length?s.xp:[{}]).map(xpRow).join('')}</div><button type="button" class="btn sm" data-act="addxp">${t('add')}</button>`,false)}
+ ${fsec(6,'secCerts',`<p class="meta" style="margin:0 0 10px">${t('certsHint')}</p>
+  <label class="check laterchk"><input type="checkbox" id="s_later" ${later?'checked':''}> <span>${t('laterChk')}</span></label>
+  <div id="certSec" class="${later?'later':''}">
+  <div class="rep cvrow"><b>${t('cvRow')}</b><div class="c-acts"><span class="c-att" data-att="cv"></span></div></div>
+  <div id="certs">${(s.certs&&s.certs.length?s.certs:[{}]).map(certRow).join('')}</div><button type="button" class="btn sm" data-act="addcert">${t('add')}</button>
+  <div id="otherDocs"></div></div>`,false)}
  <div class="consent"><label class="check"><input type="checkbox" id="s_decl" ${s.declaration?'checked':''}> <span>${t('decl')}</span></label><label class="check"><input type="checkbox" id="s_consent" ${s.consent?'checked':''}> <span>${t('consent')}</span></label></div>
  <div class="acts"><button class="btn pri" type="submit" id="saveBtn">${t('save')}</button><span class="meta" id="saveSt"></span></div></form></section>`}
-function fillDocs(){const d=$('#docs');if(!d)return;const all=(M.docs||[]).map((x,i)=>({...x,i,kind:'saved'})).concat(pendingFiles.map((x,i)=>({name:x.file.name,type:x.type,size:x.file.size,i,kind:'pending'})));
- d.innerHTML=all.length?all.map(x=>`<div class="item"><div class="grow"><b>${esc(x.name)}</b><span class="meta">${t('d_'+(x.type||'other'))} · ${Math.max(1,Math.round((x.size||0)/1024))} KB${x.kind==='pending'?' · '+t('pending'):''}</span></div><button type="button" class="btn sm ghost danger" data-act="${x.kind==='pending'?'rmpending':'rmdoc'}" data-id="${x.i}">${t('remove')}</button></div>`).join(''):`<p class="meta">${t('noDocs')}</p>`}
+function fillDocs(){const sec=$('#certSec');if(!sec)return;const docs=M.docs||[];
+ const cids=[...document.querySelectorAll('[data-rep=cert]')].map(r=>r.dataset.cid);
+ for(const sp of document.querySelectorAll('[data-att]')){const ref=sp.dataset.att;
+  const sv=docs.find(d=>d.ref===ref),pd=pendingFiles.find(x=>x.ref===ref);
+  sp.innerHTML=sv?`<span class="att ok">📎 ${esc(sv.name)}</span><button type="button" class="btn sm ghost danger" data-act="rmdoc" data-id="${esc(sv.id)}">✕</button>`
+   :pd?`<span class="att">📎 ${esc(pd.file.name)} · ${t('pending')}</span><button type="button" class="btn sm ghost danger" data-act="rmpending" data-id="${esc(ref)}">✕</button>`
+   :`<label class="btn sm att-btn">${t(ref==='cv'?'attCv':'attCert')}<input type="file" class="attfile" data-ref="${esc(ref)}" accept="application/pdf,image/png,image/jpeg,image/webp"></label>`}
+ const other=docs.filter(d=>d.ref!=='cv'&&!cids.includes(d.ref));const o=$('#otherDocs');
+ o.innerHTML=other.length?`<h3 class="sec">${t('otherDocs')}</h3><div class="list">${other.map(d=>`<div class="item"><div class="grow"><b>${esc(d.name)}</b><span class="meta">${t('d_'+(d.type||'other'))}</span></div><button type="button" class="btn sm ghost danger" data-act="rmdoc" data-id="${esc(d.id)}">${t('remove')}</button></div>`).join('')}</div>`:''}
 const recKey=()=>'JISR-'+M.uid+'-'+M.token;
-function keyCard(){return `<section class="panel keycard"><h2>🔑 ${t('keyT')}</h2><p class="sub">${t('keyP')}</p><div class="keybox" dir="ltr">${esc(recKey())}</div><p class="keytip">💡 ${t('keyTip')}</p><p class="meta" style="color:var(--bad)">${t('keyWarn')}</p><div class="acts"><button class="btn pri" data-act="copykey">${t('copy')}</button><button class="btn" data-act="sendkey">${t('keySend')}</button></div></section>`}
+function keyCard(){return `<details class="panel fold keycard"><summary><span>🔑 ${t('keyT')}</span></summary><p class="sub">${t('keyP')}</p><div class="keybox" dir="ltr">${esc(recKey())}</div><p class="keytip">💡 ${t('keyTip')}</p><p class="meta" style="color:var(--bad)">${t('keyWarn')}</p><div class="acts"><button class="btn pri" data-act="copykey">${t('copy')}</button><button class="btn" data-act="sendkey">${t('keySend')}</button></div></details>`}
 function restoreCard(){return `<section class="panel"><h2>${t('restoreT')}</h2><p class="sub">${t('restoreP')}</p><form id="fr"><input id="r_key" dir="ltr" autocomplete="off" placeholder="JISR-…" aria-label="${t('keyT')}"><div class="acts"><button class="btn pri" type="submit">${t('restoreBtn')}</button></div></form></section>`}
 function keyDialog(){sheetCtx='key';$('#sheetBody').innerHTML=`<h2 style="font-size:22px;padding-inline-end:44px">${t('keySaveT')}</h2><p>${t('keyP')}</p><div class="keybox" dir="ltr">${esc(recKey())}</div><p class="meta" style="color:var(--bad)">${t('keyWarn')}</p><div class="dlg-acts"><button class="btn pri" data-act="copykey">${t('copy')}</button><button class="btn" data-act="sendkey">${t('keySend')}</button><button class="btn glow" data-act="keydone" id="keyDone">${t('keySaved')}</button></div>`;keyArm=false;openSheet()}
 async function restore(){const raw=val('r_key').replace(/\s+/g,'');const m=raw.match(/^JISR-([a-z0-9]{10,40})-([A-Za-z0-9]{24,64})$/);
@@ -545,16 +579,16 @@ async function restore(){const raw=val('r_key').replace(/\s+/g,'');const m=raw.m
  catch(e){toast(e&&e.message==='forbidden'?t('restoreBad'):errMsg(e),1)}}
 function fillMng(){const z=$('#mng');if(!z)return;if(!M.profile){z.innerHTML='';return}
  z.innerHTML=`<section class="panel"><h2>${t('manageT')}</h2><p class="sub">${t('manageP')}</p><button class="btn danger" data-act="askdel">${t('delMine')}</button></section>`}
-const reps=k=>[...document.querySelectorAll(`[data-rep="${k}"]`)].map(r=>Object.fromEntries([...r.querySelectorAll('input')].map(i=>[i.dataset.k,i.value.trim()]))).filter(o=>Object.values(o).some(Boolean));
+const reps=k=>[...document.querySelectorAll(`[data-rep="${k}"]`)].map(r=>{const o=Object.fromEntries([...r.querySelectorAll('input[data-k]')].map(i=>[i.dataset.k,i.value.trim()]));return Object.values(o).some(Boolean)?(r.dataset.cid?{id:r.dataset.cid,...o}:o):null}).filter(Boolean);
 function busy(on,txt){const b=$('#saveBtn');if(b){b.disabled=on;b.textContent=on?t('saving'):t('save')}const s=$('#saveSt');if(s)s.textContent=txt||''}
 async function saveProfile(){
  const isNew=!M.profile;
  const name=val('s_name'),field=val('s_field'),headline=val('s_head'),phone=val('s_phone');
- if(!name||!field||!headline||!phone){toast(t('need'),1);$(!name?'#s_name':!field?'#s_field':!headline?'#s_head':'#s_phone').focus();return}
+ if(!name||!field||!headline||!phone){toast(t('need'),1);const el=$(!name?'#s_name':!field?'#s_field':!headline?'#s_head':'#s_phone');const d=el.closest('details');if(d)d.open=true;el.focus();return}
  if(!$('#s_decl').checked||!$('#s_consent').checked){toast(t('needBoth'),1);(!$('#s_decl').checked?$('#s_decl'):$('#s_consent')).focus();return}
- const dm=(document.querySelector('input[name=dm]:checked')||{}).value||'now';
+ const dm=$('#s_later')&&$('#s_later').checked?'later':'now';const certs=reps('cert').slice(0,20);
  const f2=val('s_field2');const p={name,field,field2:f2&&f2!==field?f2:'',headline,degree:val('s_deg'),major:val('s_major'),country:val('s_country'),city:val('s_city'),phone,email:val('s_email'),exp:val('s_exp')===''?'':Math.max(0,Math.min(60,+val('s_exp')||0)),avail:val('s_avail'),relocate:$('#s_rel').checked,
-  summary:val('s_sum').slice(0,2000),skills:val('s_skills').split(/[,،]/).map(x=>x.trim()).filter(Boolean).slice(0,30),langs:val('s_langs'),certs:reps('cert').slice(0,20),xp:reps('xp').slice(0,20),docsMode:dm,declaration:true,consent:true};
+  summary:val('s_sum').slice(0,2000),skills:val('s_skills').split(/[,،]/).map(x=>x.trim()).filter(Boolean).slice(0,30),langs:val('s_langs'),certs,xp:reps('xp').slice(0,20),docsMode:dm,declaration:true,consent:true};
  busy(true);
  try{const j=await api('save',{uid:M.uid,token:M.token,profile:p});
   M.profile={...p,updated:Date.now()};M.status=j.status||'active';M.verified=!!j.verified;M.docs=j.docs||M.docs||[];store()}
@@ -562,13 +596,14 @@ async function saveProfile(){
  if(dm==='now'&&pendingFiles.length){
   const list=pendingFiles.slice();let done=0;
   for(const x of list){busy(true,t('uploadingN')+' '+(done+1)+'/'+list.length);
-   try{const data=await b64(x.file);const j=await api('upload',{uid:M.uid,token:M.token,name:x.file.name.slice(0,100),type:x.type,mime:x.file.type,data});M.docs=j.docs;store();pendingFiles=pendingFiles.filter(y=>y!==x);done++}
+   try{const c=certs.find(c=>c.id===x.ref);const label=(c&&c.n?c.n+' — ':'')+x.file.name;const data=await b64(x.file);const j=await api('upload',{uid:M.uid,token:M.token,name:label.slice(0,100),type:x.type,ref:x.ref,mime:x.file.type,data});M.docs=j.docs;store();pendingFiles=pendingFiles.filter(y=>y!==x);done++}
    catch(e){busy(false);fillDocs();toast(errMsg(e)+' — '+x.file.name,1);return}}}
+ const ids=certs.map(c=>c.id);for(const d of (M.docs||[]).slice()){if(d.ref&&d.ref!=='cv'&&/^c/.test(d.ref)&&!ids.includes(d.ref)){try{const j=await api('removeDoc',{uid:M.uid,token:M.token,fileId:d.id});M.docs=j.docs;store()}catch(e){}}}
  busy(false);pendingFiles=[];pendingField='';dirty=false;editMode=false;justDeleted=false;toast(t('saved'));render();scrollTo(0,0);pill(isNew);if(isNew)keyDialog()}
 const b64=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]||'');r.onerror=()=>rej(new Error('read_failed'));r.readAsDataURL(f)});
-function addFile(f){if(!f)return;if(((M.docs||[]).length+pendingFiles.length)>=8){toast(t('tooMany'),1);return}
+function addFile(f,ref){if(!f)return;if(((M.docs||[]).length+pendingFiles.length)>=8){toast(t('tooMany'),1);return}
  if(!/^(application\/pdf|image\/(png|jpeg|webp))$/.test(f.type)||f.size>8*1024*1024){toast(t('badFile'),1);return}
- pendingFiles.push({file:f,type:val('dtype')||'other'});dirty=true;fillDocs()}
+ pendingFiles=pendingFiles.filter(x=>x.ref!==ref);pendingFiles.push({file:f,type:ref==='cv'?'cv':'cert',ref});dirty=true;fillDocs()}
 function delDialog(){sheetCtx='del';$('#sheetBody').innerHTML=`<h2 style="font-size:22px;padding-inline-end:44px">${t('dlgT')}</h2>
  <div class="movebox"><b>⚠️ ${t('moveT')}</b><p>${t('moveP')}</p><div class="acts" style="margin-top:10px"><button class="btn sm pri" data-act="copykey">${t('copy')}</button><button class="btn sm" data-act="sendkey">${t('keySend')}</button></div></div>
  <p>${t('dlgP1')}</p><div class="pausebox"><p>${t('dlgPauseP')}</p></div><p class="meta">${t('dlgP2')}</p>
@@ -579,7 +614,7 @@ async function simple(action,okMsg,after){try{const j=await api(action,{uid:M.ui
 function howHTML(){return `<div class="wrap"><section class="band" style="padding-bottom:10px"><div class="sect-h"><h2>${t('howT')}</h2><p>${t('howP')}</p></div>
  <div class="steps"><div class="step"><b class="n">1</b><h3>${t('s1T')}</h3><p>${t('s1P')}</p></div><div class="step"><b class="n">2</b><h3>${t('s2T')}</h3><p>${t('s2P')}</p></div><div class="step"><b class="n">3</b><h3>${t('s3T')}</h3><p>${t('s3P')}</p></div></div></section>
  <section class="band" style="padding-top:20px"><h2 style="font-size:24px;margin-bottom:14px">${t('faqT')}</h2>${[1,2,3,4,6,7,5].map(i=>`<details><summary>${t('q'+i)}</summary><p>${t('a'+i)}</p></details>`).join('')}</section>
- <section class="panel" id="contact"><h2>${t('cfT')}</h2><form id="fc">${sel('c_kind','cfKind',KINDS,'q','k_')}${fld('c_msg','cfMsg','','area')}${fld('c_phone','cfPhone','','tel')}<div class="acts"><button class="btn pri" type="submit">${t('send')}</button></div></form>${emailRow()}</section>${shareCard()}</div>`}
+ <details class="panel fold" id="contact"><summary><span>✉️ ${t('cfT')}</span></summary><form id="fc" style="margin-top:10px">${sel('c_kind','cfKind',KINDS,'q','k_')}${fld('c_msg','cfMsg','','area')}${fld('c_phone','cfPhone','','tel')}<div class="acts"><button class="btn pri" type="submit">${t('send')}</button></div></form>${emailRow()}</details>${shareCard()}</div>`}
 const emailRow=()=>CONFIG.EMAIL?`<div class="mailrow"><p class="meta" style="margin:0 0 8px">${t('orEmail')}</p><div class="item"><div class="grow" dir="ltr" style="text-align:start"><b>${esc(CONFIG.EMAIL)}</b></div><a class="btn sm pri" href="mailto:${encodeURIComponent(CONFIG.EMAIL).replace('%40','@')}">${t('writeEmail')}</a><button class="btn sm" data-act="copy" data-v="${esc(CONFIG.EMAIL)}">${t('copy')}</button></div></div>`:'';
 function aboutHTML(){const sec=(t1,p1)=>`<section class="panel"><h2>${t(t1)}</h2><p class="prose" style="margin-top:8px">${t(p1)}</p></section>`;
  return `<div class="wrap"><section class="band" style="padding-bottom:6px"><div class="sect-h"><h2>${t('abT')}</h2><p>${t('foot')}</p></div></section>
@@ -634,9 +669,9 @@ document.addEventListener('submit',async e=>{e.preventDefault();const id=e.targe
  else if(id==='fl'){const pass=val('a_pass');if(!pass)return;try{await adminLoad(pass);closeSheet();location.hash='admin';render()}catch(err){toast(errMsg(err),1)}}});
 document.addEventListener('input',e=>{const el=e.target;if(el.closest('#fs'))dirty=true;if(el.id==='aq'){ADM.q=el.value;fillAList()}});
 document.addEventListener('change',e=>{const el=e.target;
- if(el.id==='dfile'){const f=el.files&&el.files[0];el.value='';addFile(f);return}
+ if(el.classList.contains('attfile')){const f=el.files&&el.files[0];const r=el.dataset.ref;el.value='';addFile(f,r);return}
+ if(el.id==='s_later'){$('#certSec').classList.toggle('later',el.checked);dirty=true}
  if(el.id==='s_field')el.classList.toggle('ph',!el.value);
- if(el.name==='dm'){$('#dnow').hidden=el.value==='later';dirty=true}
  if(el.closest('#fs'))dirty=true;
  if(el.id==='afield'){ADM.field=el.value;fillAList()}else if(el.id==='acity'){ADM.city=el.value;fillAList()}
  else if(el.id==='aact'){ADM.active=el.checked;fillAList()}else if(el.id==='aver'){ADM.ver=el.checked;fillAList()}else if(el.id==='adocs'){ADM.docs=el.checked;fillAList()}});
@@ -646,11 +681,11 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  if(a==='lang'){lang=lang==='ar'?'en':'ar';try{localStorage.setItem('jisr.lang',lang)}catch(err){}closeSheet();render()}
  else if(a==='close')closeSheet();
  else if(a==='pickfield'){pendingField=id;if(location.hash==='#profile')render();else location.hash='profile'}
- else if(a==='addcert'){$('#certs').insertAdjacentHTML('beforeend',certRow({}));dirty=true}
+ else if(a==='addcert'){$('#certs').insertAdjacentHTML('beforeend',certRow({}));dirty=true;fillDocs()}
  else if(a==='addxp'){$('#xps').insertAdjacentHTML('beforeend',xpRow({}));dirty=true}
- else if(a==='rmrow'){b.closest('.rep').remove();dirty=true}
- else if(a==='rmpending'){pendingFiles.splice(+id,1);fillDocs()}
- else if(a==='rmdoc'){const d=(M.docs||[])[+id];if(!d)return;try{const j=await api('removeDoc',{uid:M.uid,token:M.token,fileId:d.id});M.docs=j.docs;store();fillDocs();fillStatus()}catch(err){toast(errMsg(err),1)}}
+ else if(a==='rmrow'){const r=b.closest('.rep');if(r.dataset.cid)pendingFiles=pendingFiles.filter(x=>x.ref!==r.dataset.cid);r.remove();dirty=true;fillDocs()}
+ else if(a==='rmpending'){pendingFiles=pendingFiles.filter(x=>x.ref!==id);fillDocs()}
+ else if(a==='rmdoc'){const d=(M.docs||[]).find(x=>x.id===id);if(!d)return;try{const j=await api('removeDoc',{uid:M.uid,token:M.token,fileId:d.id});M.docs=j.docs;store();fillDocs();fillStatus()}catch(err){toast(errMsg(err),1)}}
  else if(a==='askdel')delDialog();
  else if(a==='editme'){editMode=!editMode;const w=$('#formWrap');w.hidden=!editMode;fillStatus();if(editMode)w.scrollIntoView({behavior:'smooth',block:'start'})}
  else if(a==='pause')simple('pause','paused',j=>{M.status='paused'});
