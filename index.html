@@ -145,6 +145,14 @@ details.panel{padding:clamp(14px,2.6vw,22px)}
 .pc-st2{font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 9px;white-space:nowrap;align-self:flex-start}.pc-st2.st-active{background:#1b8a5a;color:#fff}.pc-st2.st-paused{background:#ff8a5c;color:#2a1406}
 .glowlite{background:linear-gradient(135deg,#ffe2b0,#ffc9a8);border-color:transparent;color:#2a1406}
 .cvrow .c-att{flex-wrap:wrap}
+.pill.wide{grid-column:1/-1}
+.morefw{display:none;text-align:center;margin-top:12px}
+@media(max-width:600px){.morefw{display:block}.fields:not(.open) .fcard:nth-child(n+5){display:none}
+ .fields .fcard{flex-direction:row;justify-content:flex-start;gap:10px;padding:12px;text-align:start;min-height:0}.fields .fcard .ic{margin:0;width:38px;height:38px;flex:none}.fields .fcard b{font-size:14px}
+ .band .pillars,.band .steps{grid-template-columns:1fr;gap:10px}
+ .band .pill,.band .step{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:start;padding:14px 16px}
+ .band .pill .ic,.band .step .n{grid-row:span 2;margin:0}.band .pill h3,.band .step h3{margin:0 0 2px;font-size:16px}.band .pill p,.band .step p{margin:0;font-size:13.5px}
+ .band .pill:not(:has(.ic)){display:block}}
 .keytip{margin:4px 0;padding:8px 12px;border-radius:10px;background:var(--soft);font-size:14px}
 .movebox{border:1.5px solid var(--dawn);background:color-mix(in srgb,var(--dawn) 12%,var(--card));border-radius:14px;padding:12px 14px;margin:12px 0}.movebox p{margin:4px 0 0;font-size:15px}
 .warnbtn{background:var(--bad)!important;color:#fff!important;box-shadow:none!important}
@@ -302,6 +310,7 @@ pillT:['مكان يمكنك الوثوق به','A place you can trust'],pillP:['
 p1T:['مجاني تماماً','Completely free'],p1P:['لا نطلب منك أي مبلغ، لا عند التسجيل ولا بعده.','We never ask you for money — not at sign-up, not later.'],
 p2T:['خصوصيتك أولاً','Your privacy first'],p2P:['ملفك لا يظهر للعامة. لا يطّلع عليه إلا فريق جسر وشركات التوظيف الشريكة بعد موافقتك.','Your profile is never public. Only the Jisr team and partner recruiters see it, with your consent.'],
 p3T:['وصول أوسع','Wider reach'],p3P:['ملف واحد يصل إلى أكثر من شركة توظيف متخصصة، بدل أن تبحث وحدك.','One profile reaches several specialised recruiters, instead of searching alone.'],
+moreFields:['عرض كل المجالات ▾','Show all fields ▾'],lessFields:['عرض أقل ▴','Show less ▴'],backExit:['اضغط رجوع مرة أخرى للخروج','Press back again to exit'],
 fieldsT:['في أي مجال تبحث عن عمل؟','Which field are you looking in?'],fieldsP:['اختر مجالك وابدأ تسجيل ملفك.','Pick your field and start your profile.'],
 field:['المجال الوظيفي *','Job field *'],pickField:['اختر المجال','Choose a field'],allFields:['كل المجالات','All fields'],inField:['مرشح','candidates'],
 f_eng:['هندسة','Engineering'],f_med:['طب وتمريض وصحة','Medical & nursing'],f_fin:['محاسبة ومالية','Accounting & finance'],f_it:['تقنية معلومات','IT & software'],f_edu:['تعليم وتدريب','Education & training'],f_biz:['إدارة ومبيعات','Management & sales'],f_craft:['حِرف وصيانة','Trades & maintenance'],f_drive:['سائقون ونقل','Drivers & transport'],f_hosp:['ضيافة ومطاعم','Hospitality'],f_other:['مجالات أخرى','Other fields'],
@@ -461,7 +470,7 @@ const ic={check:'<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="tr
  reach:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="4.5" cy="6" r="2"/><circle cx="19.5" cy="6" r="2"/><circle cx="19.5" cy="18" r="2"/><circle cx="4.5" cy="18" r="2"/><path d="M6.2 7.2 9.6 10M17.8 7.2 14.4 10M17.8 16.8 14.4 14M6.2 16.8 9.6 14"/></svg>',
  shield:'<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--dawn)" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.3-7 10-4-1.7-7-5.4-7-10V6z"/><path d="M12 8v5M12 16v.5" stroke-linecap="round"/></svg>',
  share:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>'};
-const fIcon={eng:'M4 20h16M6 20V9l6-5 6 5v11M10 20v-5h4v5',med:'M12 5v14M5 12h14',fin:'M5 19V9M10 19V5M15 19v-7M20 19v-11',it:'M4 6h16v10H4zM9 20h6M12 16v4',edu:'M3 9l9-5 9 5-9 5zM7 11.5V16c3 2 7 2 10 0v-4.5',biz:'M4 8h16v11H4zM9 8V5h6v3',craft:'M14 6a4 4 0 0 0 5 5l-9 9-3-3 9-9a4 4 0 0 0-2-2z',drive:'M3 15V9l2-4h11l3 4h2v6zM7 18a2 2 0 1 0 0-.1M17 18a2 2 0 1 0 0-.1',hosp:'M4 14h16M6 14a6 6 0 0 1 12 0M12 6v2M3 18h18',other:'M6 12h.01M12 12h.01M18 12h.01'};
+const fIcon={eng:'M4 20h16M6 20V9l6-5 6 5v11M10 20v-5h4v5',med:'M12 5v14M5 12h14',fin:'M5 19V9M10 19V5M15 19v-7M20 19v-11',it:'M4 6h16v10H4zM9 20h6M12 16v4',edu:'M3 9l9-5 9 5-9 5zM7 11.5V16c3 2 7 2 10 0v-4.5',biz:'M4 8h16v11H4zM9 8V5h6v3',craft:'M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z',drive:'M14 17V6a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1M14 9h3.5l3.5 4.5V16a1 1 0 0 1-1 1h-1M9 17h6M6.5 15a2 2 0 1 0 0 4a2 2 0 1 0 0-4M16.5 15a2 2 0 1 0 0 4a2 2 0 1 0 0-4',hosp:'M4 14h16M6 14a6 6 0 0 1 12 0M12 6v2M3 18h18',other:'M6 12h.01M12 12h.01M18 12h.01'};
 const fSvg=f=>`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${fIcon[f]}"/></svg>`;
 
 /* ---------- التنقل ---------- */
@@ -507,14 +516,16 @@ function homeHTML(){const reg=!!M.profile;
  ${reg?miniCard():''}<section class="band wrap"><div class="sect-h"><h2>${t('pillT')}</h2><p>${t('pillP')}</p></div>
  <div class="pillars"><div class="pill"><div class="ic">${ic.gift}</div><h3>${t('p1T')}</h3><p>${t('p1P')}</p></div><div class="pill"><div class="ic">${ic.lock}</div><h3>${t('p2T')}</h3><p>${t('p2P')}</p></div><div class="pill"><div class="ic">${ic.reach}</div><h3>${t('p3T')}</h3><p>${t('p3P')}</p></div></div>
  <div class="counters" id="counters" hidden></div></section>
- <section class="band wrap" style="padding-top:0"><div class="sect-h"><h2>${t('fieldsT')}</h2><p>${t('fieldsP')}</p></div><div class="fields" id="fields"></div></section>
+ <section class="band wrap" style="padding-top:0"><div class="sect-h"><h2>${t('fieldsT')}</h2><p>${t('fieldsP')}</p></div><div class="fields" id="fields"></div><div class="morefw"><button class="btn sm" data-act="morefields" id="moreF"></button></div></section>
  <section class="band wrap" style="padding-top:0"><div class="sect-h"><h2>${t('stT')}</h2></div>
  <div class="steps"><div class="step"><b class="n">1</b><h3>${t('s1T')}</h3><p>${t('s1P')}</p></div><div class="step"><b class="n">2</b><h3>${t('s2T')}</h3><p>${t('s2P')}</p></div><div class="step"><b class="n">3</b><h3>${t('s3T')}</h3><p>${t('s3P')}</p></div></div></section>
  <section class="wrap"><div class="safe">${ic.shield}<div class="grow"><b>${t('safeT')}</b><p>${t('safeP')}</p></div><a class="btn" href="#how">${t('contactUs')}</a></div></section>
  <section class="band wrap"><div class="cta"><h2>${t('ctaT')}</h2><p>${t('ctaP')}</p><a class="btn glow" href="#profile">${reg?t('ctaEdit'):t('ctaReg')}</a></div>${shareCard()}</section>`}
 function counters(){const c=$('#counters');if(!c)return;if(!stats||!stats.show){c.hidden=true;return}
  c.hidden=false;c.style.setProperty('--n',3);c.innerHTML=`<div><b>${+stats.total||0}</b>${t('cPeople')}</div><div><b>${Object.keys(stats.fields||{}).length}</b>${t('cFields')}</div><div><b>${+stats.cities||0}</b>${t('cCities')}</div>`}
+let fieldsOpen=false;
 function fillFields(){const g=$('#fields');if(!g)return;const f=(stats&&stats.show&&stats.fields)||{};
+ g.classList.toggle('open',fieldsOpen);const mb=$('#moreF');if(mb)mb.textContent=fieldsOpen?t('lessFields'):t('moreFields');
  g.innerHTML=FIELDS.map(k=>`<button class="fcard" data-act="pickfield" data-id="${k}"><span class="ic">${fSvg(k)}</span><b>${t('f_'+k)}</b>${f[k]?`<small>${+f[k]} ${t('inField')}</small>`:''}</button>`).join('')}
 
 /* ---------- ملفي ---------- */
@@ -632,7 +643,7 @@ function howHTML(){return `<div class="wrap"><section class="band" style="paddin
 const emailRow=()=>CONFIG.EMAIL?`<div class="mailrow"><p class="meta" style="margin:0 0 8px">${t('orEmail')}</p><div class="item"><div class="grow" dir="ltr" style="text-align:start"><b>${esc(CONFIG.EMAIL)}</b></div><a class="btn sm pri" href="mailto:${encodeURIComponent(CONFIG.EMAIL).replace('%40','@')}">${t('writeEmail')}</a><button class="btn sm" data-act="copy" data-v="${esc(CONFIG.EMAIL)}">${t('copy')}</button></div></div>`:'';
 function aboutHTML(){const sec=(t1,p1)=>`<section class="panel"><h2>${t(t1)}</h2><p class="prose" style="margin-top:8px">${t(p1)}</p></section>`;
  return `<div class="wrap"><section class="band" style="padding-bottom:6px"><div class="sect-h"><h2>${t('abT')}</h2><p>${t('foot')}</p></div></section>
- ${sec('whoT','whoP')}<div class="pillars"><div class="pill"><h3>${t('visionT')}</h3><p>${t('visionP')}</p></div><div class="pill"><h3>${t('goalT')}</h3><p>${t('goalP')}</p></div><div class="pill"><h3>${t('valuesT')}</h3><ul class="vals">${['v1','v2','v3','v4'].map(k=>`<li>${t(k)}</li>`).join('')}</ul></div></div>
+ ${sec('whoT','whoP')}<div class="pillars"><div class="pill"><h3>${t('visionT')}</h3><p>${t('visionP')}</p></div><div class="pill"><h3>${t('goalT')}</h3><p>${t('goalP')}</p></div><div class="pill wide"><h3>${t('valuesT')}</h3><ul class="vals">${['v1','v2','v3','v4'].map(k=>`<li>${t(k)}</li>`).join('')}</ul></div></div>
  <section class="panel" id="privacy"><h2>${t('privT')}</h2><p class="meta">${t('privUpd')}</p>${[1,2,3,4,5,6,7,8].map(i=>`<h3 class="sec">${t('pr'+i+'T')}</h3><p class="prose" style="margin:0">${t('pr'+i+'P')}</p>`).join('')}</section>
  <section class="panel"><h2>${t('termsT')}</h2><ul class="vals">${['t1x','t2x','t3x','t4x'].map(k=>`<li>${t(k)}</li>`).join('')}</ul></section>
  <section class="panel"><h2>${t('contactUs')}</h2>${emailRow()}<p class="meta" style="margin-top:12px">${t('version')} ${esc(APP_VERSION)}</p></section></div>`}
@@ -695,6 +706,7 @@ $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()})
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,id=b.dataset.id;
  if(a==='lang'){lang=lang==='ar'?'en':'ar';try{localStorage.setItem('jisr.lang',lang)}catch(err){}closeSheet();render()}
  else if(a==='close')closeSheet();
+ else if(a==='morefields'){fieldsOpen=!fieldsOpen;fillFields();if(!fieldsOpen)$('#fields').scrollIntoView({behavior:'smooth',block:'center'})}
  else if(a==='pickfield'){pendingField=id;if(location.hash==='#profile')render();else location.hash='profile'}
  else if(a==='addcert'){$('#certs').insertAdjacentHTML('beforeend',certRow({}));dirty=true;fillDocs()}
  else if(a==='addxp'){$('#xps').insertAdjacentHTML('beforeend',xpRow({}));dirty=true}
@@ -723,6 +735,10 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
 {const br=$('#brand');let n=0,tm=null;
  br.addEventListener('contextmenu',e=>{e.preventDefault();loginDialog()});
  br.addEventListener('click',e=>{n++;clearTimeout(tm);tm=setTimeout(()=>{n=0},2500);if(n>=5){n=0;e.preventDefault();loginDialog()}})}
+(function(){try{const A=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.App;if(!A)return;let last=0;
+ A.addListener('backButton',()=>{if(!$('#sheet').hidden){closeSheet();return}
+  if(route()!=='home'){const h=location.hash;history.back();setTimeout(()=>{if(location.hash===h)location.hash='home'},350);return}
+  const n=Date.now();if(n-last<2000){A.exitApp();return}last=n;toast(t('backExit'))})}catch(e){}})();
 addEventListener('hashchange',()=>{closeSheet();render();scrollTo(0,0)});
 const isNative=!!(window.Capacitor&&typeof Capacitor.isNativePlatform==='function'&&Capacitor.isNativePlatform());
 const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
